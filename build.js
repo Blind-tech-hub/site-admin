@@ -66,7 +66,8 @@ const HEAD_TOP = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 `;
 
-const HEAD_SCRIPT = `<link rel="stylesheet" href="style.css">
+const HEAD_SCRIPT = `<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+<link rel="stylesheet" href="style.css">
 <script>
 try {
   var t = window.localStorage.getItem('bth-text');
