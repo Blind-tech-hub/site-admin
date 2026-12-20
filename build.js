@@ -122,6 +122,59 @@ const INSTALL_PARA = 'Android can refuse a build for a few ordinary reasons: ins
 
 // ---------- pieces ----------
 
+
+const SITE_BASE = 'https://blind-tech-hub.github.io/';
+const SITE_IMAGE = SITE_BASE + 'og-image.png';
+const SITE_NAME = 'Blind Tech Hub';
+
+export function trimDescription(text, limit = 160) {
+  const value = String(text || '').trim();
+  if (value.length <= limit) return value;
+  const head = value.slice(0, limit + 1);
+  const sentenceEnd = Math.max(head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? '));
+  if (sentenceEnd >= 80) return head.slice(0, sentenceEnd + 1).trim();
+  const clause = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '), head.lastIndexOf(': '));
+  if (clause >= 100) return `${head.slice(0, clause).trim()}.`;
+  const space = head.lastIndexOf(' ');
+  const cut = (space > 40 ? head.slice(0, space) : head.slice(0, limit)).replace(/[,;:\-]$/, '').trim();
+  return `${cut}.`;
+}
+
+function seoBlock(title, description, path) {
+  const canonical = SITE_BASE + path;
+  const safe = (value) => escapeHtml(value);
+  return `<!-- seo -->
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:title" content="${safe(title)}">
+<meta property="og:description" content="${safe(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${safe(title)}">
+<meta name="twitter:description" content="${safe(description)}">
+<meta name="twitter:image" content="${SITE_IMAGE}">
+<!-- /seo -->`;
+}
+
+function breadcrumbJsonLd(app) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE_BASE}apps.html` },
+      { '@type': 'ListItem', position: 3, name: app.name, item: SITE_BASE + appPath(app) },
+    ],
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+}
+
 export function appPath(app) {
   return `app-${app.slug}.html`;
 }
@@ -178,9 +231,14 @@ export function appPageHtml(app) {
   const does = (app.does || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   const news = (app.news || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   const warn = app.warn ? `<p class="warn"><strong>Before you install:</strong> ${escapeHtml(app.warn)}</p>` : '';
-  return `${HEAD_TOP}<title>${escapeHtml(app.name)} ${escapeHtml(app.version)} - download for Android - Blind Tech Hub</title>
-<meta name="description" content="${escapeHtml(`${app.name} ${app.version}, ${mb}, ${app.android}. ${app.what}`)}">
-${HEAD_SCRIPT}<main id="main" tabindex="-1">
+  const pageTitle = `${app.name} ${app.version} - download for Android - Blind Tech Hub`;
+  const description = trimDescription(`${app.name} ${app.version}, ${mb}, ${app.android}. ${app.what}`);
+  const seo = seoBlock(pageTitle, description, appPath(app));
+  const jsonLd = breadcrumbJsonLd(app);
+  return `${HEAD_TOP}<title>${escapeHtml(pageTitle)}</title>
+<meta name="description" content="${escapeHtml(description)}">
+${seo}
+${HEAD_SCRIPT.replace('</head>', jsonLd + '\n</head>')}<main id="main" tabindex="-1">
 <h1>${escapeHtml(app.name)}</h1>
 <p class="lede">${escapeHtml(app.what)}</p>
 <dl class="facts">
