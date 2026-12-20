@@ -159,6 +159,10 @@ export function appsHeadingHtml(apps) {
   return `<h2>${apps.length === 1 ? 'The app' : `The ${countWord(apps.length)} apps`}</h2>`;
 }
 
+export function appsDescription(apps) {
+  return `The ${countWord(apps.length)} Blind Tech Hub apps for Android: what each one does, its version, size and package name.`;
+}
+
 export function indexDescription(apps) {
   const names = apps.map((a) => a.name);
   let list;

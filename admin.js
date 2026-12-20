@@ -259,6 +259,7 @@ async function saveApp() {
   if (ap) ap = B.replaceRegion(ap, 'appsheading', B.appsHeadingHtml(ordered));
   if (ap) ap = B.replaceRegion(ap, 'cards', B.cardsHtml(ordered));
   if (ap) ap = B.replaceRegion(ap, 'which', B.whichHtml(ordered));
+  if (ap) ap = B.replaceRegion(ap, 'meta', `<meta name="description" content="${B.escapeHtml(B.appsDescription(ordered))}">`);
   if (!idx || !ap) {
     return say('form-status', 'The home page or the apps page has no marker where the app cards go, so nothing was changed. That is a fault in the site files, not in what you typed.', 'bad');
   }
@@ -332,6 +333,7 @@ async function doDelete(app, removeFile) {
   if (ap) ap = B.replaceRegion(ap, 'appsheading', B.appsHeadingHtml(ordered));
   if (ap) ap = B.replaceRegion(ap, 'cards', B.cardsHtml(ordered));
   if (ap) ap = B.replaceRegion(ap, 'which', B.whichHtml(ordered));
+  if (ap) ap = B.replaceRegion(ap, 'meta', `<meta name="description" content="${B.escapeHtml(B.appsDescription(ordered))}">`);
   if (!idx || !ap) return say('delete-status', 'The home page or the apps page has no marker where the app cards go, so nothing was changed.', 'bad');
   const searchRead = await client.readFile(config.searchIndex);
   const files = [
