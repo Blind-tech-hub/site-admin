@@ -109,6 +109,8 @@ try {
 
 const FOOTER = `<footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="terms.html">Terms</a></p>
+<p>&copy; 2026 Blind Tech Hub.</p>
 </footer>
 <script src="search-index.js" defer></script>
 <script src="site.js" defer></script>
