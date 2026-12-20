@@ -88,7 +88,7 @@ try {
 <li><a href="tutorials.html">Tutorials</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
-<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+<li><a href="https://blind-tech-hub.github.io/site-admin/" aria-label="Admin: change the apps and the words on this site">Admin</a></li>
 </ul>
 </nav>
 </header>
@@ -110,7 +110,6 @@ try {
 
 const FOOTER = `<footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
 <script src="search-index.js" defer></script>
 <script src="site.js" defer></script>
