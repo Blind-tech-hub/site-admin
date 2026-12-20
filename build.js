@@ -109,7 +109,13 @@ try {
 
 const FOOTER = `<footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="terms.html">Terms</a></p>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
 <p>&copy; 2026 Blind Tech Hub.</p>
 </footer>
 <script src="search-index.js" defer></script>
@@ -184,7 +190,7 @@ export function cardHtml(app) {
   return `<li class="card">
 <h3><a href="${appPath(app)}">${escapeHtml(app.name)}</a></h3>
 <p>${escapeHtml(app.what)}</p>
-<p class="meta">Version ${escapeHtml(app.version)} &middot; ${mb} &middot; ${escapeHtml(app.android)}</p>
+<p class="meta">Version ${escapeHtml(app.version)}, ${mb}, ${escapeHtml(app.android)}</p>
 <p><a class="button" href="${escapeHtml(app.apk)}" download>Download ${escapeHtml(app.name)} (${mb})</a> <a class="more" href="${appPath(app)}">What it does</a></p>
 </li>`;
 }
@@ -262,7 +268,7 @@ ${news}
 </ul>
 <h2>If it will not install</h2>
 <p>${INSTALL_PARA}</p>
-<p><a href="apps.html">All apps</a> &middot; <a href="index.html">Home</a></p>
+<p><a href="apps.html">All apps</a>, <a href="index.html">Home</a></p>
 </main>
 ${FOOTER}`;
 }
