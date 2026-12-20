@@ -86,6 +86,7 @@ try {
 <li><a href="apps.html">Apps</a></li>
 <li><a href="jieshuo.html">Jieshuo resources</a></li>
 <li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html">Tools</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
 <li><a href="https://blind-tech-hub.github.io/site-admin/" aria-label="Admin: change the apps and the words on this site">Admin</a></li>
