@@ -84,7 +84,6 @@ try {
 <ul class="nav">
 <li><a href="index.html">Home</a></li>
 <li><a href="apps.html">Apps</a></li>
-<li><a href="jieshuo.html">Jieshuo resources</a></li>
 <li><a href="tutorials.html">Tutorials</a></li>
 <li><a href="tools.html">Tools</a></li>
 <li><a href="about.html">About</a></li>
