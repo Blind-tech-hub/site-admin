@@ -109,7 +109,6 @@ try {
 `;
 
 const FOOTER = `<footer class="site-footer">
-<p>This site is open source: <a href="https://github.com/Blind-tech-hub/Blind-tech-hub.github.io">read the code on GitHub</a>.</p>
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
 </footer>
 <script src="search-index.js" defer></script>
