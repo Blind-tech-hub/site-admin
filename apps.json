@@ -1,0 +1,88 @@
+{
+  "apps": [
+    {
+      "slug": "blind-tech-hub",
+      "name": "Blind Tech Hub",
+      "what": "One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.",
+      "who": "For anyone who uses a screen reader and would rather install one app than six. Every screen is built for TalkBack and Jieshuo, and every control has a name the screen reader can read out.",
+      "want": "You want one app that does many things, including reading PDFs aloud and recording the screen",
+      "version": "1.0",
+      "versionCode": 9,
+      "package": "com.blindtechhub.blindtechhub",
+      "size": 27033464,
+      "minSdk": 26,
+      "android": "Android 8.0 or later",
+      "apk": "BlindTechHub.apk",
+      "does": [
+        "Screen recorder with the phone's own sound, the microphone, or both, with a floating control button.",
+        "Voice recorder with a recordings list and player.",
+        "PDF reader that reads aloud, including scanned pages.",
+        "Text to PDF, and text to audio.",
+        "Notepad, talking calculator, and a time announcer.",
+        "Talking camera, image describer and screen describer.",
+        "Colour and light detector, QR and barcode reader, document scanner, currency note reader.",
+        "Sound level meter, battery and storage check, network check.",
+        "Its own updater: when a newer build is on this site, the app tells you and walks you through installing it."
+      ],
+      "news": [
+        "First public build on this site.",
+        "Screen recording keeps the phone's own sound, with tones and vibration instead of speech during a recording.",
+        "The updater checks this site and offers the new build inside the app."
+      ],
+      "warn": ""
+    },
+    {
+      "slug": "reed-reader",
+      "name": "Reed Reader",
+      "what": "A speech engine you can choose as your screen reader's voice. The voice is called Reed.",
+      "who": "For anyone who wants a small, fast, predictable voice for TalkBack or Jieshuo instead of the phone's default one. It works as a system speech engine, so every app that speaks can use it.",
+      "want": "You want a different voice for TalkBack or Jieshuo",
+      "version": "1.0",
+      "versionCode": 1,
+      "package": "com.blindtechhub.extremetts",
+      "size": 18244541,
+      "minSdk": 23,
+      "android": "Android 6.0 or later",
+      "apk": "ReedReader.apk",
+      "does": [
+        "Registers itself as a system speech engine, so it appears in Settings under Text to speech and in your screen reader's own voice settings.",
+        "The Reed voice, running on the phone itself, with no network needed to speak.",
+        "A text box with paste, read, pause, resume and stop.",
+        "A speed slider.",
+        "Runs as a background service so it keeps speaking while you move between apps."
+      ],
+      "news": [
+        "First public build on this site.",
+        "This is the renamed version of the earlier Extreme TTS engine. The package name is still com.blindtechhub.extremetts."
+      ],
+      "warn": "This build reports version 1.0 (build 1). If you already have an Extreme TTS build installed with a higher version number, Android will refuse this one as a downgrade: remove the older app first, then install this."
+    },
+    {
+      "slug": "ultra-screen-recorder",
+      "name": "Ultra Screen Recorder",
+      "what": "A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button.",
+      "who": "For anyone who records their screen to show someone a problem or make a tutorial, and does not want their screen reader talking over the recording.",
+      "want": "You only want to record your screen with clean sound",
+      "version": "1.0",
+      "versionCode": 4,
+      "package": "com.blindtechhub.ultrascreenrecorder",
+      "size": 9955500,
+      "minSdk": 26,
+      "android": "Android 8.0 or later",
+      "apk": "UltraScreenRecorder.apk",
+      "does": [
+        "No spoken announcements while recording. Start, stop, pause and resume are short tones and vibration patterns, and the start cue plays before recording begins.",
+        "A floating control button you can move while recording.",
+        "Records the phone's sound, the microphone, both, or nothing.",
+        "Video up to 4K, 30 Mbps by default.",
+        "A recordings list and player inside the app.",
+        "Settings for video quality, audio source and countdown."
+      ],
+      "news": [
+        "First public build on this site.",
+        "Tones and vibration replace spoken announcements, so recordings stay clean."
+      ],
+      "warn": ""
+    }
+  ]
+}

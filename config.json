@@ -1,0 +1,15 @@
+{
+  "owner": "Blind-tech-hub",
+  "repo": "Blind-tech-hub.github.io",
+  "branch": "main",
+  "siteUrl": "https://blind-tech-hub.github.io/",
+  "appsFile": "apps.json",
+  "searchIndex": "search-index.js",
+  "pages": [
+    { "path": "index.html", "title": "Home" },
+    { "path": "about.html", "title": "About" },
+    { "path": "contact.html", "title": "Contact" },
+    { "path": "tutorials.html", "title": "Tutorials" },
+    { "path": "jieshuo.html", "title": "Jieshuo resources" }
+  ]
+}

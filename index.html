@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Tech Hub site admin</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub site admin</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="./" aria-current="page">Admin</a></li>
+<li><a href="https://blind-tech-hub.github.io/">Public site</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Blind Tech Hub site admin</h1>
+<p class="lede">This page changes the Blind Tech Hub website: the apps, their APK files, and the words on the main pages. Every change goes to GitHub as one commit, so the site is never half-written.</p>
+<p class="note">There is no password. The page works with a GitHub token that stays in this browser. Anyone can open this address, but without the token they cannot change anything.</p>
+
+<noscript>
+<p class="empty"><strong>This page needs JavaScript.</strong> It reads the site from GitHub, reads the version and size out of an APK, and sends one commit. The <a href="https://blind-tech-hub.github.io/">public site</a> works without JavaScript.</p>
+</noscript>
+
+<section aria-labelledby="token-heading">
+<h2 id="token-heading">GitHub token</h2>
+<p id="token-help">Use a token for the <code>Blind-tech-hub</code> account with <strong>repo</strong> access, so it can write to <code>Blind-tech-hub.github.io</code>. It is stored in this browser only, never in the repo, and it is sent nowhere except GitHub. You can revoke it on GitHub at any time.</p>
+<div class="field">
+<label for="token">Token</label>
+<input type="password" id="token" name="token" autocomplete="off" spellcheck="false" aria-describedby="token-help">
+</div>
+<p class="actions">
+<button type="button" id="save-token">Save on this device</button>
+<button type="button" id="forget-token" class="secondary">Forget token</button>
+</p>
+<p id="token-status" role="status" aria-live="polite" class="status"></p>
+</section>
+
+<section aria-labelledby="live-heading">
+<h2 id="live-heading">What is live right now</h2>
+<p id="live-intro">This is read from GitHub and from the public site itself, so it is what a visitor sees, not what this page remembers.</p>
+<p class="actions"><button type="button" id="refresh-live">Check the live site again</button></p>
+<p id="live-status" role="status" aria-live="polite" class="status"></p>
+<div id="live-body">
+<p class="empty">Nothing read yet. Save a token above.</p>
+</div>
+</section>
+
+<section aria-labelledby="apps-heading">
+<h2 id="apps-heading">Apps on the site</h2>
+<p id="apps-list-intro">Each app has a page, a card on the home page and on the apps page, a line in the search index, and an APK file.</p>
+<p id="apps-status" role="status" aria-live="polite" class="status"></p>
+<ul id="app-list" class="plain-list"><li class="empty">Nothing read yet.</li></ul>
+</section>
+
+<section aria-labelledby="delete-heading" id="delete-section" hidden>
+<h2 id="delete-heading">Delete an app</h2>
+<div id="delete-body"></div>
+<p id="delete-status" role="status" aria-live="polite" class="status"></p>
+</section>
+
+<section aria-labelledby="form-heading">
+<h2 id="form-heading">Add an app</h2>
+<p id="form-intro">The version, the version code, the package name and the size are read from the APK file itself, never typed. The page address is made from the name and stays the same afterwards, so links keep working.</p>
+<form id="app-form" novalidate>
+<div class="field">
+<label for="app-name">App name</label>
+<input type="text" id="app-name" name="app-name" required>
+</div>
+<div class="field">
+<label for="app-what">What it does, in one line for the cards</label>
+<textarea id="app-what" name="app-what" rows="3" required></textarea>
+</div>
+<div class="field">
+<label for="app-who">Who it is for</label>
+<textarea id="app-who" name="app-who" rows="3" required></textarea>
+</div>
+<div class="field">
+<label for="app-does">What it does, one point per line</label>
+<textarea id="app-does" name="app-does" rows="6"></textarea>
+</div>
+<div class="field">
+<label for="app-news">What is new in this version, one point per line</label>
+<textarea id="app-news" name="app-news" rows="4"></textarea>
+</div>
+<div class="field">
+<label for="app-want">Which one do I want line (optional)</label>
+<input type="text" id="app-want" name="app-want" aria-describedby="app-want-help">
+<p id="app-want-help" class="meta">One sentence starting with "You want", used on the apps page. Leave it empty and this page writes one from the line above.</p>
+</div>
+<div class="field">
+<label for="app-warn">Warning to show before install (optional)</label>
+<textarea id="app-warn" name="app-warn" rows="2" aria-describedby="app-warn-help"></textarea>
+<p id="app-warn-help" class="meta">Shown in a highlighted box on the app's page. Use it for anything that would stop an install, such as a lower version number than a build already out.</p>
+</div>
+<div class="field">
+<label for="app-apk">APK file</label>
+<input type="file" id="app-apk" name="app-apk" accept=".apk,application/vnd.android.package-archive" aria-describedby="app-apk-help">
+<p id="app-apk-help" class="meta">Up to 100 MB, which is GitHub's own limit for one file. When you change an app, choose a new file only if you are replacing the build; the download keeps its address either way.</p>
+</div>
+<p id="apk-facts" role="status" aria-live="polite" class="status"></p>
+<div id="apk-facts-body"></div>
+<p class="actions">
+<button type="button" id="save-app">Save the app</button>
+<button type="button" id="cancel-edit" class="secondary" hidden>Stop changing this app</button>
+</p>
+<p id="form-status" role="status" aria-live="polite" class="status"></p>
+</form>
+</section>
+
+<section aria-labelledby="pages-heading">
+<h2 id="pages-heading">Text on the pages</h2>
+<p id="pages-intro">Choose a page, change the words, and save. Only the text inside each box changes; the layout, the headings and the links stay as they are. Paragraphs that contain links are not listed here yet.</p>
+<div class="field">
+<label for="page-choose">Page</label>
+<select id="page-choose">
+<option value="">Choose a page</option>
+</select>
+</div>
+<p id="pages-status" role="status" aria-live="polite" class="status"></p>
+<form id="page-form">
+<div id="page-fields"></div>
+<p class="actions"><button type="button" id="save-page">Save this page</button></p>
+</form>
+</section>
+
+<section aria-labelledby="log-heading">
+<h2 id="log-heading">What happened</h2>
+<p class="meta">Every step this page took, including which commit each change was built on. It is here so a failure can be read instead of guessed at.</p>
+<ol id="log" class="log"></ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. <a href="https://blind-tech-hub.github.io/">Public site</a>.</p>
+</footer>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
