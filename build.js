@@ -126,7 +126,7 @@ export function appPath(app) {
 }
 
 export function cardHtml(app) {
-  const mb = mbLabel(app.size);
+  const mb = sizeWords(app.size);
   return `<li class="card">
 <h3><a href="${appPath(app)}">${escapeHtml(app.name)}</a></h3>
 <p>${escapeHtml(app.what)}</p>
@@ -169,7 +169,7 @@ export function indexDescription(apps) {
 }
 
 export function appPageHtml(app) {
-  const mb = mbLabel(app.size);
+  const mb = sizeWords(app.size);
   const does = (app.does || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   const news = (app.news || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   const warn = app.warn ? `<p class="warn"><strong>Before you install:</strong> ${escapeHtml(app.warn)}</p>` : '';
