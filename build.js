@@ -89,7 +89,6 @@ try {
 <li><a href="tools.html">Tools</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
-<li><a href="https://blind-tech-hub.github.io/site-admin/" aria-label="Admin: change the apps and the words on this site">Admin</a></li>
 </ul>
 </nav>
 </header>
